@@ -1,0 +1,31 @@
+# Bicep build artifacts
+*.bicepparam
+
+# Parameter files with sensitive data
+*.parameters.local.json
+*.parameters.*.json
+!main.parameters.json
+
+# Environment files
+.env
+.env.*
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Deployment artifacts
+*.deploymentstack
+
+# Sensitive data
+secrets/
+*.secret
+*.key
+*.pem
+*.pfx
+*.p12

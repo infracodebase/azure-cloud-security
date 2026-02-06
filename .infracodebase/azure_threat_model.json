@@ -1,0 +1,220 @@
+{
+  "name": "Azure Infrastructure - Current State Threat Model",
+  "nodes": [
+    {
+      "id": "subscription",
+      "label": "Subscription",
+      "subtitle": "development",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/subscription.png",
+      "type": "container",
+      "x": 220,
+      "y": 600,
+      "width": 1360,
+      "height": 810
+    },
+    {
+      "id": "rg_infra",
+      "label": "Resource Group",
+      "subtitle": "rg-use2-infracodebase-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/resource-group.png",
+      "type": "container",
+      "x": 90,
+      "y": 90,
+      "width": 1180,
+      "height": 630,
+      "parentId": "subscription"
+    },
+    {
+      "id": "internet",
+      "label": "Internet",
+      "x": 940,
+      "y": 297,
+      "subtitle": "Public Network",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/networking/internet-analyzer-profile.png"
+    },
+    {
+      "id": "user",
+      "label": "Legitimate Users",
+      "subtitle": "Authenticated",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/generic/user-privacy.png",
+      "x": 940,
+      "y": -2
+    },
+    {
+      "id": "attacker",
+      "label": "Threat Actors",
+      "x": 176,
+      "y": 297,
+      "subtitle": "Malicious",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/security/threat-intelligence.png"
+    },
+    {
+      "id": "webapp",
+      "label": "App Service",
+      "x": 630,
+      "y": 90,
+      "subtitle": "app-infracodebase-use2-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/application/app-service.png",
+      "parentId": "rg_infra"
+    },
+    {
+      "id": "storage",
+      "label": "Storage Account",
+      "subtitle": "stouse2icbdev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/storage/storage-account.png",
+      "x": 750,
+      "y": 390,
+      "parentId": "rg_infra"
+    },
+    {
+      "id": "postgres",
+      "label": "PostgreSQL",
+      "subtitle": "psqlflxsvr-use2-infracodebase-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/data/azure-database-for-postgresql.png",
+      "x": 530,
+      "y": 390,
+      "parentId": "rg_infra"
+    },
+    {
+      "id": "keyvault",
+      "label": "Key Vault",
+      "subtitle": "kv-use2-icb-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/security/key-vault.png",
+      "x": 310,
+      "y": 390,
+      "parentId": "rg_infra"
+    },
+    {
+      "id": "appinsights",
+      "label": "Application Insights",
+      "subtitle": "appi-use2-infracodebase-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/application-insights.png",
+      "x": 90,
+      "y": 390,
+      "parentId": "rg_infra"
+    },
+    {
+      "id": "loganalytics",
+      "label": "Log Analytics",
+      "subtitle": "log-use2-infracodebase-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/log-analytics-workspace.png",
+      "x": 970,
+      "y": 390,
+      "parentId": "rg_infra"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "user",
+      "target": "webapp",
+      "label": "HTTPS",
+      "color": "green",
+      "style": "solid"
+    },
+    {
+      "id": "e2",
+      "source": "internet",
+      "target": "webapp",
+      "label": "Public Access",
+      "color": "yellow",
+      "style": "solid"
+    },
+    {
+      "id": "e3",
+      "source": "attacker",
+      "target": "internet",
+      "label": "Exploit",
+      "color": "red",
+      "style": "dashed"
+    },
+    {
+      "id": "e4",
+      "source": "webapp",
+      "target": "postgres",
+      "label": "SQL",
+      "color": "blue",
+      "style": "solid"
+    },
+    {
+      "id": "e5",
+      "source": "webapp",
+      "target": "storage",
+      "label": "Blob API",
+      "color": "blue",
+      "style": "solid"
+    },
+    {
+      "id": "e6",
+      "source": "webapp",
+      "target": "keyvault",
+      "label": "Secrets",
+      "color": "blue",
+      "style": "solid"
+    },
+    {
+      "id": "e7",
+      "source": "webapp",
+      "target": "appinsights",
+      "label": "Telemetry",
+      "color": "blue",
+      "style": "solid"
+    },
+    {
+      "id": "e8",
+      "source": "appinsights",
+      "target": "loganalytics",
+      "label": "Logs",
+      "color": "blue",
+      "style": "solid"
+    },
+    {
+      "id": "e9",
+      "source": "attacker",
+      "target": "storage",
+      "label": "Public Blob Access",
+      "color": "red",
+      "style": "dashed"
+    },
+    {
+      "id": "e10",
+      "source": "attacker",
+      "target": "postgres",
+      "label": "Public Network",
+      "color": "red",
+      "style": "dashed"
+    },
+    {
+      "id": "e11",
+      "source": "attacker",
+      "target": "keyvault",
+      "label": "Public Access",
+      "color": "red",
+      "style": "dashed"
+    }
+  ],
+  "legend": {
+    "edges": [
+      {
+        "label": "Legitimate Traffic",
+        "color": "green",
+        "style": "solid"
+      },
+      {
+        "label": "Internal Traffic",
+        "color": "blue",
+        "style": "solid"
+      },
+      {
+        "label": "Public Exposure",
+        "color": "yellow",
+        "style": "solid"
+      },
+      {
+        "label": "Attack Vector",
+        "color": "red",
+        "style": "dashed"
+      }
+    ]
+  }
+}

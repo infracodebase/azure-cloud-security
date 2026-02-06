@@ -1,0 +1,82 @@
+{
+  "id": "/subscriptions/3a083da7-77cd-484f-b1fa-cbd058e12c42/resourceGroups/rg-use2-infracodebase-dev/providers/Microsoft.KeyVault/vaults/kv-use2-icb-dev",
+  "location": "eastus2",
+  "name": "kv-use2-icb-dev",
+  "properties": {
+    "accessPolicies": [],
+    "createMode": null,
+    "enablePurgeProtection": null,
+    "enableRbacAuthorization": true,
+    "enableSoftDelete": true,
+    "enabledForDeployment": false,
+    "enabledForDiskEncryption": false,
+    "enabledForTemplateDeployment": false,
+    "hsmPoolResourceId": null,
+    "networkAcls": null,
+    "privateEndpointConnections": null,
+    "provisioningState": "Succeeded",
+    "publicNetworkAccess": "Enabled",
+    "sku": {
+      "family": "A",
+      "name": "standard"
+    },
+    "softDeleteRetentionInDays": 7,
+    "tenantId": "4b89d64f-3b0d-4ce8-a3bc-29d30c1787ae",
+    "vaultUri": "https://kv-use2-icb-dev.vault.azure.net/"
+  },
+  "resourceGroup": "rg-use2-infracodebase-dev",
+  "systemData": {
+    "createdAt": "2025-10-13T02:57:41.613000+00:00",
+    "createdBy": "8a54fa6e-b137-48ef-8617-2510c32abf0e",
+    "createdByType": "Application",
+    "lastModifiedAt": "2025-10-13T03:09:31.126000+00:00",
+    "lastModifiedBy": "8a54fa6e-b137-48ef-8617-2510c32abf0e",
+    "lastModifiedByType": "Application"
+  },
+  "tags": {
+    "App": "Infracodebase",
+    "Creator": "Terraform",
+    "Environment": "Development"
+  },
+  "type": "Microsoft.KeyVault/vaults"
+}
+{
+  "id": "/subscriptions/3a083da7-77cd-484f-b1fa-cbd058e12c42/resourceGroups/rg-use-shared-dev/providers/Microsoft.KeyVault/vaults/kv-use-shared-dev",
+  "location": "eastus",
+  "name": "kv-use-shared-dev",
+  "properties": {
+    "accessPolicies": [],
+    "createMode": null,
+    "enablePurgeProtection": null,
+    "enableRbacAuthorization": true,
+    "enableSoftDelete": true,
+    "enabledForDeployment": false,
+    "enabledForDiskEncryption": false,
+    "enabledForTemplateDeployment": false,
+    "hsmPoolResourceId": null,
+    "networkAcls": null,
+    "privateEndpointConnections": null,
+    "provisioningState": "Succeeded",
+    "publicNetworkAccess": "Enabled",
+    "sku": {
+      "family": "A",
+      "name": "Standard"
+    },
+    "softDeleteRetentionInDays": 90,
+    "tenantId": "4b89d64f-3b0d-4ce8-a3bc-29d30c1787ae",
+    "vaultUri": "https://kv-use-shared-dev.vault.azure.net/"
+  },
+  "resourceGroup": "rg-use-shared-dev",
+  "systemData": {
+    "createdAt": "2024-01-31T16:23:52.170000+00:00",
+    "createdBy": "justin@onwardplatforms.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2024-01-31T16:23:52.170000+00:00",
+    "lastModifiedBy": "justin@onwardplatforms.com",
+    "lastModifiedByType": "User"
+  },
+  "tags": {
+    "Environment": "Development"
+  },
+  "type": "Microsoft.KeyVault/vaults"
+}

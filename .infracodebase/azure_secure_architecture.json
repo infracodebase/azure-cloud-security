@@ -1,0 +1,303 @@
+{
+  "name": "Azure Secure Architecture - Remediated Infrastructure",
+  "nodes": [
+    {
+      "id": "subscription",
+      "label": "Subscription",
+      "subtitle": "development",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/subscription.png",
+      "type": "container",
+      "x": 0,
+      "y": 300,
+      "width": 2560,
+      "height": 1350
+    },
+    {
+      "id": "rg",
+      "label": "Resource Group",
+      "subtitle": "rg-use2-infracodebase-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/resource-group.png",
+      "type": "container",
+      "x": 90,
+      "y": 90,
+      "width": 2380,
+      "height": 1170,
+      "parentId": "subscription"
+    },
+    {
+      "id": "vnet",
+      "label": "Virtual Network",
+      "subtitle": "10.0.0.0/16",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/networking/virtual-network.png",
+      "type": "container",
+      "x": 90,
+      "y": 90,
+      "width": 920,
+      "height": 990,
+      "parentId": "rg"
+    },
+    {
+      "id": "snet_app",
+      "label": "App Service Subnet",
+      "subtitle": "10.0.1.0/24",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/networking/subnet.png",
+      "type": "container",
+      "x": 90,
+      "y": 90,
+      "width": 300,
+      "height": 330,
+      "parentId": "vnet"
+    },
+    {
+      "id": "snet_db",
+      "label": "Database Subnet",
+      "subtitle": "10.0.2.0/24",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/networking/subnet.png",
+      "type": "container",
+      "x": 530,
+      "y": 90,
+      "width": 300,
+      "height": 330,
+      "parentId": "vnet"
+    },
+    {
+      "id": "snet_storage",
+      "label": "Private Endpoint Subnet",
+      "subtitle": "10.0.3.0/24",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/networking/subnet.png",
+      "type": "container",
+      "x": 90,
+      "y": 570,
+      "width": 520,
+      "height": 330,
+      "parentId": "vnet"
+    },
+    {
+      "id": "user",
+      "label": "Users",
+      "subtitle": "HTTPS",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/generic/user-privacy.png",
+      "x": 360,
+      "y": -18
+    },
+    {
+      "id": "webapp",
+      "label": "App Service",
+      "x": 90,
+      "y": 90,
+      "subtitle": "app-infracodebase-use2-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/application/app-service.png",
+      "parentId": "snet_app",
+      "decorators": [
+        {
+          "icon": "/icons/azure/identity/managed-identity.png",
+          "position": "top-right",
+          "tooltip": "System-Assigned Managed Identity"
+        }
+      ]
+    },
+    {
+      "id": "postgres",
+      "label": "PostgreSQL Flexible Server",
+      "x": 90,
+      "y": 90,
+      "subtitle": "psqlflxsvr-use2-infracodebase-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/data/azure-database-for-postgresql.png",
+      "parentId": "snet_db",
+      "decorators": [
+        {
+          "icon": "/icons/aws/security/shield.png",
+          "position": "top-right",
+          "tooltip": "Zone-Redundant HA Enabled"
+        },
+        {
+          "icon": "/icons/azure/identity/managed-identity.png",
+          "position": "bottom-right",
+          "tooltip": "Azure AD Authentication"
+        }
+      ]
+    },
+    {
+      "id": "pe_storage",
+      "label": "Private Endpoint",
+      "x": 90,
+      "y": 90,
+      "subtitle": "Storage",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/networking/private-endpoint.png",
+      "parentId": "snet_storage",
+      "decorators": [
+        {
+          "icon": "https://cdn-icons-png.flaticon.com/512/3064/3064197.png",
+          "position": "bottom-right",
+          "tooltip": "Private Link Connection"
+        }
+      ]
+    },
+    {
+      "id": "pe_keyvault",
+      "label": "Private Endpoint",
+      "x": 310,
+      "y": 90,
+      "subtitle": "Key Vault",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/networking/private-endpoint.png",
+      "parentId": "snet_storage",
+      "decorators": [
+        {
+          "icon": "https://cdn-icons-png.flaticon.com/512/3064/3064197.png",
+          "position": "bottom-right",
+          "tooltip": "Private Link Connection"
+        }
+      ]
+    },
+    {
+      "id": "storage",
+      "label": "Storage Account",
+      "x": 1730,
+      "y": 270,
+      "subtitle": "stouse2icbdev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/storage/storage-account.png",
+      "parentId": "rg",
+      "decorators": [
+        {
+          "icon": "/icons/aws/security/shield.png",
+          "position": "top-right",
+          "tooltip": "Public Access Disabled"
+        },
+        {
+          "icon": "https://cdn-icons-png.flaticon.com/512/3064/3064197.png",
+          "position": "bottom-right",
+          "tooltip": "Infrastructure Encryption Enabled"
+        }
+      ]
+    },
+    {
+      "id": "keyvault",
+      "label": "Key Vault",
+      "x": 1950,
+      "y": 510,
+      "subtitle": "kv-use2-icb-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/security/key-vault.png",
+      "parentId": "rg",
+      "decorators": [
+        {
+          "icon": "/icons/aws/security/shield.png",
+          "position": "top-right",
+          "tooltip": "Purge Protection Enabled"
+        },
+        {
+          "icon": "https://cdn-icons-png.flaticon.com/512/3064/3064197.png",
+          "position": "bottom-right",
+          "tooltip": "RBAC Authorization"
+        }
+      ]
+    },
+    {
+      "id": "appinsights",
+      "label": "Application Insights",
+      "subtitle": "appi-use2-infracodebase-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/application-insights.png",
+      "x": 1730,
+      "y": 760,
+      "parentId": "rg"
+    },
+    {
+      "id": "loganalytics",
+      "label": "Log Analytics",
+      "subtitle": "log-use2-infracodebase-dev",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/log-analytics-workspace.png",
+      "x": 1950,
+      "y": 760,
+      "parentId": "rg"
+    },
+    {
+      "id": "dns_zone",
+      "label": "Private DNS Zone",
+      "subtitle": "postgres.database.azure.com",
+      "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/networking/dns-zone-(private).png",
+      "x": 2170,
+      "y": 510,
+      "parentId": "rg"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "user",
+      "target": "webapp",
+      "label": "HTTPS",
+      "color": "green"
+    },
+    {
+      "id": "e2",
+      "source": "webapp",
+      "target": "postgres",
+      "label": "SQL/Private",
+      "color": "blue"
+    },
+    {
+      "id": "e3",
+      "source": "webapp",
+      "target": "pe_storage",
+      "label": "Blob API",
+      "color": "blue"
+    },
+    {
+      "id": "e4",
+      "source": "webapp",
+      "target": "pe_keyvault",
+      "label": "Secrets",
+      "color": "blue"
+    },
+    {
+      "id": "e5",
+      "source": "pe_storage",
+      "target": "storage",
+      "label": "Private Link",
+      "color": "purple"
+    },
+    {
+      "id": "e6",
+      "source": "pe_keyvault",
+      "target": "keyvault",
+      "label": "Private Link",
+      "color": "purple"
+    },
+    {
+      "id": "e7",
+      "source": "webapp",
+      "target": "appinsights",
+      "label": "Telemetry",
+      "color": "blue"
+    },
+    {
+      "id": "e8",
+      "source": "appinsights",
+      "target": "loganalytics",
+      "label": "Logs",
+      "color": "blue"
+    },
+    {
+      "id": "e9",
+      "source": "postgres",
+      "target": "dns_zone",
+      "label": "DNS Resolution",
+      "color": "blue"
+    }
+  ],
+  "legend": {
+    "edges": [
+      {
+        "label": "User Traffic",
+        "color": "green"
+      },
+      {
+        "label": "Internal Traffic",
+        "color": "blue"
+      },
+      {
+        "label": "Private Link Connection",
+        "color": "purple"
+      }
+    ]
+  }
+}

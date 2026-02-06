@@ -1,9 +1,9 @@
 [
   {
-    "id": "/subscriptions/3a083da7-77cd-484f-b1fa-cbd058e12c42/resourceGroups/rg-use-shared-dev/providers/Microsoft.KeyVault/vaults/kv-use-shared-dev",
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared-dev/providers/Microsoft.KeyVault/vaults/kv-shared-dev",
     "location": "eastus",
-    "name": "kv-use-shared-dev",
-    "resourceGroup": "rg-use-shared-dev",
+    "name": "kv-shared-dev",
+    "resourceGroup": "rg-shared-dev",
     "systemData": null,
     "tags": {
       "Environment": "Development"
@@ -11,13 +11,13 @@
     "type": "Microsoft.KeyVault/vaults"
   },
   {
-    "id": "/subscriptions/3a083da7-77cd-484f-b1fa-cbd058e12c42/resourceGroups/rg-use2-infracodebase-dev/providers/Microsoft.KeyVault/vaults/kv-use2-icb-dev",
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app-dev/providers/Microsoft.KeyVault/vaults/kv-app-dev",
     "location": "eastus2",
-    "name": "kv-use2-icb-dev",
-    "resourceGroup": "rg-use2-infracodebase-dev",
+    "name": "kv-app-dev",
+    "resourceGroup": "rg-app-dev",
     "systemData": null,
     "tags": {
-      "App": "Infracodebase",
+      "App": "MyApp",
       "Creator": "Terraform",
       "Environment": "Development"
     },

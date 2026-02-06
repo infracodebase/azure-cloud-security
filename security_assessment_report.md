@@ -1,6 +1,6 @@
 # Azure Security Assessment Report
 
-**Subscription:** development (3a083da7-77cd-484f-b1fa-cbd058e12c42)
+**Subscription:** [REDACTED]
 **Assessment Date:** 2026-02-05
 **Compliance Framework:** SOC 2, Azure Well-Architected Framework
 
@@ -19,31 +19,31 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 ## Asset Inventory
 
 ### Resource Groups
-1. **rg-use-shared-dev** (East US)
-2. **rg-dx-b2c-use-dev** (United States)
+1. **rg-shared-dev** (East US)
+2. **rg-identity-dev** (United States)
 3. **DefaultResourceGroup-EUS** (East US)
 4. **NetworkWatcherRG** (East US)
-5. **rg-use2-infracodebase-dev** (East US 2)
+5. **rg-app-dev** (East US 2)
 
 ### Resources by Type
 
 #### Storage Accounts (2)
-- `stouseshareddev` (rg-use-shared-dev, Standard_LRS)
-- `stouse2icbdev` (rg-use2-infracodebase-dev, Standard_LRS)
+- `stshareddev` (rg-shared-dev, Standard_LRS)
+- `stappdev` (rg-app-dev, Standard_LRS)
 
 #### Key Vaults (2)
-- `kv-use-shared-dev` (rg-use-shared-dev, Standard SKU)
-- `kv-use2-icb-dev` (rg-use2-infracodebase-dev, Standard SKU)
+- `kv-shared-dev` (rg-shared-dev, Standard SKU)
+- `kv-app-dev` (rg-app-dev, Standard SKU)
 
 #### PostgreSQL Flexible Servers (1)
-- `psqlflxsvr-use2-infracodebase-dev` (rg-use2-infracodebase-dev, Standard_B1ms)
+- `psql-app-dev` (rg-app-dev, Standard_B1ms)
 
 #### Web Apps (1)
-- `app-infracodebase-use2-dev` (rg-use2-infracodebase-dev, Basic B2)
+- `app-webapp-dev` (rg-app-dev, Basic B2)
 
 #### Azure AD B2C Directories (2)
-- `onwardplatformsb2c.onmicrosoft.com` (PremiumP1)
-- `infracodebase.onmicrosoft.com` (PremiumP1)
+- `contoso-b2c.onmicrosoft.com` (PremiumP1)
+- `myapp.onmicrosoft.com` (PremiumP1)
 
 #### Monitoring & Observability (3)
 - Log Analytics Workspaces (2)
@@ -60,7 +60,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 ### CRITICAL Severity Issues
 
 #### 1. Storage Account Public Network Access (CRITICAL)
-**Resource:** `stouseshareddev`, `stouse2icbdev`
+**Resource:** `stshareddev`, `stappdev`
 **Finding:** Both storage accounts allow unrestricted public network access (`publicNetworkAccess: Enabled`, `defaultAction: Allow`)
 
 **Risk:**
@@ -75,7 +75,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Enable firewall rules with default deny
 
 #### 2. Storage Account Blob Public Access Enabled (CRITICAL)
-**Resource:** `stouse2icbdev`
+**Resource:** `stappdev`
 **Finding:** `allowBlobPublicAccess: true` permits anonymous public access to blob containers
 
 **Risk:**
@@ -103,7 +103,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Enable double encryption for sensitive workloads
 
 #### 4. Key Vault Missing Purge Protection (CRITICAL)
-**Resource:** `kv-use2-icb-dev`, `kv-use-shared-dev`
+**Resource:** `kv-app-dev`, `kv-shared-dev`
 **Finding:** `enablePurgeProtection: null` - Key Vault can be permanently deleted
 
 **Risk:**
@@ -132,7 +132,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Use VNet integration for trusted networks
 
 #### 6. PostgreSQL Public Network Access (CRITICAL)
-**Resource:** `psqlflxsvr-use2-infracodebase-dev`
+**Resource:** `psql-app-dev`
 **Finding:** `publicNetworkAccess: Enabled`, no VNet integration
 
 **Risk:**
@@ -147,7 +147,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Implement Azure Private Link
 
 #### 7. PostgreSQL Missing Azure AD Authentication (CRITICAL)
-**Resource:** `psqlflxsvr-use2-infracodebase-dev`
+**Resource:** `psql-app-dev`
 **Finding:** `activeDirectoryAuth: Disabled`, `passwordAuth: Enabled`
 
 **Risk:**
@@ -162,7 +162,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Implement multi-factor authentication
 
 #### 8. Web App Public Network Access (CRITICAL)
-**Resource:** `app-infracodebase-use2-dev`
+**Resource:** `app-webapp-dev`
 **Finding:** `publicNetworkAccess: Enabled`, no IP restrictions
 
 **Risk:**
@@ -195,7 +195,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Use managed identities for application access
 
 #### 10. PostgreSQL High Availability Disabled (HIGH)
-**Resource:** `psqlflxsvr-use2-infracodebase-dev`
+**Resource:** `psql-app-dev`
 **Finding:** `highAvailability: { mode: Disabled, state: NotEnabled }`
 
 **Risk:**
@@ -209,7 +209,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Implement automated backup retention (currently 7 days)
 
 #### 11. PostgreSQL Auto-Grow Storage Disabled (HIGH)
-**Resource:** `psqlflxsvr-use2-infracodebase-dev`
+**Resource:** `psql-app-dev`
 **Finding:** `storage: { autoGrow: Disabled }`
 
 **Risk:**
@@ -223,7 +223,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Implement monitoring alerts for storage capacity
 
 #### 12. PostgreSQL Geo-Redundant Backup Disabled (HIGH)
-**Resource:** `psqlflxsvr-use2-infracodebase-dev`
+**Resource:** `psql-app-dev`
 **Finding:** `backup: { geoRedundantBackup: Disabled }`
 
 **Risk:**
@@ -237,7 +237,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Test disaster recovery procedures
 
 #### 13. Web App TLS Configuration Missing (HIGH)
-**Resource:** `app-infracodebase-use2-dev`
+**Resource:** `app-webapp-dev`
 **Finding:** `minTlsVersion: null` in siteConfig
 
 **Risk:**
@@ -251,7 +251,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Configure TLS cipher suites
 
 #### 14. Web App Missing Managed Identity for Key Vault (HIGH)
-**Resource:** `app-infracodebase-use2-dev`
+**Resource:** `app-webapp-dev`
 **Finding:** SystemAssigned identity exists but `keyVaultReferenceIdentity: "SystemAssigned"` not properly configured for secure Key Vault access
 
 **Risk:**
@@ -282,7 +282,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 - Enable versioning for critical containers
 
 #### 16. Key Vault Soft Delete Retention Inconsistent (MEDIUM)
-**Resource:** `kv-use2-icb-dev` (7 days), `kv-use-shared-dev` (90 days)
+**Resource:** `kv-app-dev` (7 days), `kv-shared-dev` (90 days)
 **Finding:** Inconsistent retention policies across Key Vaults
 
 **Risk:**
@@ -371,7 +371,7 @@ This assessment identified **15 Azure resources** across **5 resource groups** w
 ## Recommended Remediation Priority
 
 ### Phase 1: Immediate (Critical - 24-48 hours)
-1. Disable public blob access on `stouse2icbdev`
+1. Disable public blob access on `stappdev`
 2. Disable public network access on all Key Vaults
 3. Disable public network access on PostgreSQL
 4. Enable purge protection on Key Vaults

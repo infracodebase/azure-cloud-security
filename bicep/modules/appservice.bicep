@@ -47,7 +47,7 @@ resource appService 'Microsoft.Web/sites@2023-01-01' = {
     virtualNetworkSubnetId: subnetId
 
     siteConfig: {
-      linuxFxVersion: 'DOCKER|ghcr.io/onwardplatforms/infracodebase:latest'
+      linuxFxVersion: 'DOCKER|ghcr.io/your-org/myapp:latest'
 
       // SECURITY FIX: Configure minimum TLS version
       minTlsVersion: minTlsVersion

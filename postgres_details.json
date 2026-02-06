@@ -24,13 +24,13 @@
       "primaryUserAssignedIdentityId": null,
       "type": "SystemManaged"
     },
-    "fullyQualifiedDomainName": "psqlflxsvr-use2-infracodebase-dev.postgres.database.azure.com",
+    "fullyQualifiedDomainName": "psql-app-dev.postgres.database.azure.com",
     "highAvailability": {
       "mode": "Disabled",
       "standbyAvailabilityZone": null,
       "state": "NotEnabled"
     },
-    "id": "/subscriptions/3a083da7-77cd-484f-b1fa-cbd058e12c42/resourceGroups/rg-use2-infracodebase-dev/providers/Microsoft.DBforPostgreSQL/flexibleServers/psqlflxsvr-use2-infracodebase-dev",
+    "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app-dev/providers/Microsoft.DBforPostgreSQL/flexibleServers/psql-app-dev",
     "identity": null,
     "location": "East US 2",
     "maintenanceWindow": {
@@ -40,7 +40,7 @@
       "startMinute": 0
     },
     "minorVersion": "10",
-    "name": "psqlflxsvr-use2-infracodebase-dev",
+    "name": "psql-app-dev",
     "network": {
       "delegatedSubnetResourceId": null,
       "privateDnsZoneArmResourceId": null,
@@ -57,7 +57,7 @@
     },
     "replicaCapacity": 5,
     "replicationRole": "Primary",
-    "resourceGroup": "rg-use2-infracodebase-dev",
+    "resourceGroup": "rg-app-dev",
     "sku": {
       "name": "Standard_B1ms",
       "tier": "Burstable"
@@ -81,7 +81,7 @@
       "lastModifiedByType": null
     },
     "tags": {
-      "App": "Infracodebase",
+      "App": "MyApp",
       "Creator": "Terraform",
       "Environment": "Development"
     },

@@ -42,7 +42,7 @@ resource "azurerm_linux_web_app" "main" {
     health_check_path   = "/health"
 
     application_stack {
-      docker_image_name   = "ghcr.io/onwardplatforms/infracodebase:latest"
+      docker_image_name   = "ghcr.io/your-org/myapp:latest"
       docker_registry_url = "https://ghcr.io"
     }
   }

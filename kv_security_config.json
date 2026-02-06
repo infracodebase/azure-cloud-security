@@ -1,7 +1,7 @@
 {
-  "id": "/subscriptions/3a083da7-77cd-484f-b1fa-cbd058e12c42/resourceGroups/rg-use2-infracodebase-dev/providers/Microsoft.KeyVault/vaults/kv-use2-icb-dev",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-app-dev/providers/Microsoft.KeyVault/vaults/kv-app-dev",
   "location": "eastus2",
-  "name": "kv-use2-icb-dev",
+  "name": "kv-app-dev",
   "properties": {
     "accessPolicies": [],
     "createMode": null,
@@ -21,29 +21,29 @@
       "name": "standard"
     },
     "softDeleteRetentionInDays": 7,
-    "tenantId": "4b89d64f-3b0d-4ce8-a3bc-29d30c1787ae",
-    "vaultUri": "https://kv-use2-icb-dev.vault.azure.net/"
+    "tenantId": "11111111-1111-1111-1111-111111111111",
+    "vaultUri": "https://kv-app-dev.vault.azure.net/"
   },
-  "resourceGroup": "rg-use2-infracodebase-dev",
+  "resourceGroup": "rg-app-dev",
   "systemData": {
     "createdAt": "2025-10-13T02:57:41.613000+00:00",
-    "createdBy": "8a54fa6e-b137-48ef-8617-2510c32abf0e",
+    "createdBy": "22222222-2222-2222-2222-222222222222",
     "createdByType": "Application",
     "lastModifiedAt": "2025-10-13T03:09:31.126000+00:00",
-    "lastModifiedBy": "8a54fa6e-b137-48ef-8617-2510c32abf0e",
+    "lastModifiedBy": "22222222-2222-2222-2222-222222222222",
     "lastModifiedByType": "Application"
   },
   "tags": {
-    "App": "Infracodebase",
+    "App": "MyApp",
     "Creator": "Terraform",
     "Environment": "Development"
   },
   "type": "Microsoft.KeyVault/vaults"
 }
 {
-  "id": "/subscriptions/3a083da7-77cd-484f-b1fa-cbd058e12c42/resourceGroups/rg-use-shared-dev/providers/Microsoft.KeyVault/vaults/kv-use-shared-dev",
+  "id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-shared-dev/providers/Microsoft.KeyVault/vaults/kv-shared-dev",
   "location": "eastus",
-  "name": "kv-use-shared-dev",
+  "name": "kv-shared-dev",
   "properties": {
     "accessPolicies": [],
     "createMode": null,
@@ -63,16 +63,16 @@
       "name": "Standard"
     },
     "softDeleteRetentionInDays": 90,
-    "tenantId": "4b89d64f-3b0d-4ce8-a3bc-29d30c1787ae",
-    "vaultUri": "https://kv-use-shared-dev.vault.azure.net/"
+    "tenantId": "11111111-1111-1111-1111-111111111111",
+    "vaultUri": "https://kv-shared-dev.vault.azure.net/"
   },
-  "resourceGroup": "rg-use-shared-dev",
+  "resourceGroup": "rg-shared-dev",
   "systemData": {
     "createdAt": "2024-01-31T16:23:52.170000+00:00",
-    "createdBy": "justin@onwardplatforms.com",
+    "createdBy": "admin@contoso.com",
     "createdByType": "User",
     "lastModifiedAt": "2024-01-31T16:23:52.170000+00:00",
-    "lastModifiedBy": "justin@onwardplatforms.com",
+    "lastModifiedBy": "admin@contoso.com",
     "lastModifiedByType": "User"
   },
   "tags": {

@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains the results of a comprehensive security assessment of Azure subscription **development** (3a083da7-77cd-484f-b1fa-cbd058e12c42), including vulnerability analysis, threat modeling, and secure Infrastructure-as-Code (IaC) remediation implementations in both **Bicep** and **Terraform**.
+This repository contains the results of a comprehensive security assessment of an Azure subscription, including vulnerability analysis, threat modeling, and secure Infrastructure-as-Code (IaC) remediation implementations in both **Bicep** and **Terraform**.
 
 ## Contents
 
@@ -156,17 +156,17 @@ cd bicep
 az login
 
 # Set subscription
-az account set --subscription "3a083da7-77cd-484f-b1fa-cbd058e12c42"
+az account set --subscription "YOUR_SUBSCRIPTION_ID"
 
 # Create resource group
-az group create --name rg-use2-infracodebase-dev --location eastus2
+az group create --name rg-app-dev --location eastus2
 
 # Update parameters file with your values
 # Edit main.parameters.json
 
 # Deploy
 az deployment group create \
-  --resource-group rg-use2-infracodebase-dev \
+  --resource-group rg-app-dev \
   --template-file main.bicep \
   --parameters main.parameters.json
 ```

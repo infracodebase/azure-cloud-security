@@ -14,7 +14,7 @@ variable "environment" {
 variable "app_name" {
   description = "Application name"
   type        = string
-  default     = "infracodebase"
+  default     = "myapp"
 }
 
 variable "location" {

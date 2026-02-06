@@ -15,7 +15,7 @@
     {
       "id": "rg_infra",
       "label": "Resource Group",
-      "subtitle": "rg-use2-infracodebase-dev",
+      "subtitle": "rg-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/resource-group.png",
       "type": "container",
       "x": 90,
@@ -53,14 +53,14 @@
       "label": "App Service",
       "x": 630,
       "y": 90,
-      "subtitle": "app-infracodebase-use2-dev",
+      "subtitle": "app-webapp-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/application/app-service.png",
       "parentId": "rg_infra"
     },
     {
       "id": "storage",
       "label": "Storage Account",
-      "subtitle": "stouse2icbdev",
+      "subtitle": "stappdev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/storage/storage-account.png",
       "x": 750,
       "y": 390,
@@ -69,7 +69,7 @@
     {
       "id": "postgres",
       "label": "PostgreSQL",
-      "subtitle": "psqlflxsvr-use2-infracodebase-dev",
+      "subtitle": "psql-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/data/azure-database-for-postgresql.png",
       "x": 530,
       "y": 390,
@@ -78,7 +78,7 @@
     {
       "id": "keyvault",
       "label": "Key Vault",
-      "subtitle": "kv-use2-icb-dev",
+      "subtitle": "kv-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/security/key-vault.png",
       "x": 310,
       "y": 390,
@@ -87,7 +87,7 @@
     {
       "id": "appinsights",
       "label": "Application Insights",
-      "subtitle": "appi-use2-infracodebase-dev",
+      "subtitle": "appi-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/application-insights.png",
       "x": 90,
       "y": 390,
@@ -96,7 +96,7 @@
     {
       "id": "loganalytics",
       "label": "Log Analytics",
-      "subtitle": "log-use2-infracodebase-dev",
+      "subtitle": "log-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/log-analytics-workspace.png",
       "x": 970,
       "y": 390,

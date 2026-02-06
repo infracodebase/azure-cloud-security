@@ -15,7 +15,7 @@
     {
       "id": "rg",
       "label": "Resource Group",
-      "subtitle": "rg-use2-infracodebase-dev",
+      "subtitle": "rg-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/resource-group.png",
       "type": "container",
       "x": 90,
@@ -85,12 +85,12 @@
       "label": "App Service",
       "x": 90,
       "y": 90,
-      "subtitle": "app-infracodebase-use2-dev",
+      "subtitle": "app-webapp-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/application/app-service.png",
       "parentId": "snet_app",
       "decorators": [
         {
-          "icon": "/icons/azure/identity/managed-identity.png",
+          "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/identity/managed-identity.png",
           "position": "top-right",
           "tooltip": "System-Assigned Managed Identity"
         }
@@ -101,17 +101,17 @@
       "label": "PostgreSQL Flexible Server",
       "x": 90,
       "y": 90,
-      "subtitle": "psqlflxsvr-use2-infracodebase-dev",
+      "subtitle": "psql-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/data/azure-database-for-postgresql.png",
       "parentId": "snet_db",
       "decorators": [
         {
-          "icon": "/icons/aws/security/shield.png",
+          "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/shield.png",
           "position": "top-right",
           "tooltip": "Zone-Redundant HA Enabled"
         },
         {
-          "icon": "/icons/azure/identity/managed-identity.png",
+          "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/identity/managed-identity.png",
           "position": "bottom-right",
           "tooltip": "Azure AD Authentication"
         }
@@ -154,12 +154,12 @@
       "label": "Storage Account",
       "x": 1730,
       "y": 270,
-      "subtitle": "stouse2icbdev",
+      "subtitle": "stappdev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/storage/storage-account.png",
       "parentId": "rg",
       "decorators": [
         {
-          "icon": "/icons/aws/security/shield.png",
+          "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/shield.png",
           "position": "top-right",
           "tooltip": "Public Access Disabled"
         },
@@ -175,12 +175,12 @@
       "label": "Key Vault",
       "x": 1950,
       "y": 510,
-      "subtitle": "kv-use2-icb-dev",
+      "subtitle": "kv-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/security/key-vault.png",
       "parentId": "rg",
       "decorators": [
         {
-          "icon": "/icons/aws/security/shield.png",
+          "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/aws/security/shield.png",
           "position": "top-right",
           "tooltip": "Purge Protection Enabled"
         },
@@ -194,7 +194,7 @@
     {
       "id": "appinsights",
       "label": "Application Insights",
-      "subtitle": "appi-use2-infracodebase-dev",
+      "subtitle": "appi-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/application-insights.png",
       "x": 1730,
       "y": 760,
@@ -203,7 +203,7 @@
     {
       "id": "loganalytics",
       "label": "Log Analytics",
-      "subtitle": "log-use2-infracodebase-dev",
+      "subtitle": "log-app-dev",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/management/log-analytics-workspace.png",
       "x": 1950,
       "y": 760,

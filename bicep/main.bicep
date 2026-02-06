@@ -7,7 +7,7 @@ targetScope = 'resourceGroup'
 param environment string = 'dev'
 
 @description('Application name')
-param appName string = 'infracodebase'
+param appName string = 'myapp'
 
 @description('Azure region for resources')
 param location string = resourceGroup().location

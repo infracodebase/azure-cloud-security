@@ -18,7 +18,7 @@
     },
     "appName": {
       "type": "string",
-      "defaultValue": "infracodebase",
+      "defaultValue": "myapp",
       "metadata": {
         "description": "Application name"
       }
@@ -1073,7 +1073,7 @@
                 "clientAffinityEnabled": false,
                 "virtualNetworkSubnetId": "[parameters('subnetId')]",
                 "siteConfig": {
-                  "linuxFxVersion": "DOCKER|ghcr.io/onwardplatforms/infracodebase:latest",
+                  "linuxFxVersion": "DOCKER|ghcr.io/your-org/myapp:latest",
                   "minTlsVersion": "[parameters('minTlsVersion')]",
                   "alwaysOn": true,
                   "http20Enabled": true,

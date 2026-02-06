@@ -37,7 +37,7 @@ View the interactive diagram: [azure_secure_architecture.json](./azure_secure_ar
 
 ### Compute Layer
 
-**App Service (app-infracodebase-use2-dev)**
+**App Service (app-webapp-dev)**
 - SKU: Premium v3 (P1v3)
 - Zone redundancy: Enabled
 - VNet integration: Connected to App Service Subnet
@@ -51,7 +51,7 @@ View the interactive diagram: [azure_secure_architecture.json](./azure_secure_ar
 
 ### Data Layer
 
-**PostgreSQL Flexible Server (psqlflxsvr-use2-infracodebase-dev)**
+**PostgreSQL Flexible Server (psql-app-dev)**
 - Version: PostgreSQL 16
 - SKU: General Purpose (Standard_D2ds_v4)
 - High availability: Zone-redundant (Zones 1 & 2)
@@ -69,7 +69,7 @@ View the interactive diagram: [azure_secure_architecture.json](./azure_secure_ar
   - Shield: Zone-Redundant HA
   - Identity: Azure AD Authentication
 
-**Storage Account (stouse2icbdev)**
+**Storage Account (stappdev)**
 - Replication: Geo-Redundant Storage (GRS)
 - Public network access: Disabled
 - Blob public access: Disabled
@@ -83,7 +83,7 @@ View the interactive diagram: [azure_secure_architecture.json](./azure_secure_ar
   - Shield: Public Access Disabled
   - Lock: Infrastructure Encryption
 
-**Key Vault (kv-use2-icb-dev)**
+**Key Vault (kv-app-dev)**
 - SKU: Standard
 - Purge protection: Enabled
 - Soft delete: 90 days retention
@@ -96,19 +96,19 @@ View the interactive diagram: [azure_secure_architecture.json](./azure_secure_ar
 
 ### Monitoring Layer
 
-**Application Insights (appi-use2-infracodebase-dev)**
+**Application Insights (appi-app-dev)**
 - Type: Web application
 - Retention: 90 days
 - Connected to: Log Analytics Workspace
 - Collects: Application telemetry, performance metrics, exceptions
 
-**Log Analytics Workspace (log-use2-infracodebase-dev)**
+**Log Analytics Workspace (log-app-dev)**
 - SKU: Pay-as-you-go (PerGB2018)
 - Retention: 90 days
 - Aggregates: Application logs, diagnostic logs, metrics
 
 **Private DNS Zone**
-- Zone: infracodebase-dev.postgres.database.azure.com
+- Zone: myapp-dev.postgres.database.azure.com
 - Purpose: DNS resolution for PostgreSQL private endpoint
 - Linked to: Virtual Network
 

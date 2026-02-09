@@ -1,0 +1,306 @@
+{
+  "name": "Azure Cost Optimization Scenarios",
+  "nodes": [
+    {
+      "id": "current",
+      "label": "Current Configuration",
+      "x": 860,
+      "y": 0,
+      "icon": "/icons/azure/management/cost-management.png",
+      "type": "container",
+      "width": 740,
+      "height": 580
+    },
+    {
+      "id": "current_app",
+      "label": "App Service",
+      "subtitle": "P1v3 - $225/mo",
+      "icon": "/icons/azure/application/app-service.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "current"
+    },
+    {
+      "id": "current_db",
+      "label": "PostgreSQL",
+      "subtitle": "HA + GRS - $305/mo",
+      "icon": "/icons/azure/data/azure-database-for-postgresql.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "current"
+    },
+    {
+      "id": "current_monitor",
+      "label": "Monitoring",
+      "subtitle": "90d retention - $63/mo",
+      "icon": "/icons/azure/management/application-insights.png",
+      "x": 530,
+      "y": 90,
+      "parentId": "current"
+    },
+    {
+      "id": "current_storage",
+      "label": "Storage",
+      "subtitle": "GRS - $35/mo",
+      "icon": "/icons/azure/storage/storage-account.png",
+      "x": 90,
+      "y": 340,
+      "parentId": "current"
+    },
+    {
+      "id": "current_network",
+      "label": "Networking",
+      "subtitle": "2 PEs - $15/mo",
+      "icon": "/icons/azure/networking/networking.png",
+      "x": 310,
+      "y": 340,
+      "parentId": "current"
+    },
+    {
+      "id": "current_cost",
+      "label": "Total Cost",
+      "subtitle": "$685/month",
+      "icon": "/icons/azure/management/cost.png",
+      "x": 530,
+      "y": 340,
+      "parentId": "current"
+    },
+    {
+      "id": "scenario1",
+      "label": "Scenario 1: Dev-Optimized",
+      "x": 0,
+      "y": 680,
+      "icon": "/icons/azure/management/savings-plan.png",
+      "type": "container",
+      "width": 740,
+      "height": 580
+    },
+    {
+      "id": "s1_app",
+      "label": "App Service",
+      "subtitle": "S1 - $75/mo",
+      "icon": "/icons/azure/application/app-service.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "scenario1"
+    },
+    {
+      "id": "s1_db",
+      "label": "PostgreSQL",
+      "subtitle": "No HA + LRS - $165/mo",
+      "icon": "/icons/azure/data/azure-database-for-postgresql.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "scenario1"
+    },
+    {
+      "id": "s1_monitor",
+      "label": "Monitoring",
+      "subtitle": "30d retention - $40/mo",
+      "icon": "/icons/azure/management/application-insights.png",
+      "x": 530,
+      "y": 90,
+      "parentId": "scenario1"
+    },
+    {
+      "id": "s1_storage",
+      "label": "Storage",
+      "subtitle": "LRS - $23/mo",
+      "icon": "/icons/azure/storage/storage-account.png",
+      "x": 90,
+      "y": 340,
+      "parentId": "scenario1"
+    },
+    {
+      "id": "s1_network",
+      "label": "Networking",
+      "subtitle": "2 PEs - $15/mo",
+      "icon": "/icons/azure/networking/networking.png",
+      "x": 310,
+      "y": 340,
+      "parentId": "scenario1"
+    },
+    {
+      "id": "s1_savings",
+      "label": "Total Cost",
+      "subtitle": "$343/mo (50% savings)",
+      "icon": "/icons/azure/management/cost-analysis.png",
+      "x": 530,
+      "y": 340,
+      "parentId": "scenario1"
+    },
+    {
+      "id": "scenario2",
+      "label": "Scenario 2: Balanced Prod",
+      "x": 860,
+      "y": 680,
+      "icon": "/icons/azure/management/savings-plan.png",
+      "type": "container",
+      "width": 740,
+      "height": 580
+    },
+    {
+      "id": "s2_app",
+      "label": "App Service",
+      "subtitle": "P0v3 - $120/mo",
+      "icon": "/icons/azure/application/app-service.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "scenario2"
+    },
+    {
+      "id": "s2_db",
+      "label": "PostgreSQL",
+      "subtitle": "HA + LRS - $280/mo",
+      "icon": "/icons/azure/data/azure-database-for-postgresql.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "scenario2"
+    },
+    {
+      "id": "s2_monitor",
+      "label": "Monitoring",
+      "subtitle": "Optimized - $40/mo",
+      "icon": "/icons/azure/management/application-insights.png",
+      "x": 530,
+      "y": 90,
+      "parentId": "scenario2"
+    },
+    {
+      "id": "s2_storage",
+      "label": "Storage",
+      "subtitle": "LRS - $23/mo",
+      "icon": "/icons/azure/storage/storage-account.png",
+      "x": 90,
+      "y": 340,
+      "parentId": "scenario2"
+    },
+    {
+      "id": "s2_network",
+      "label": "Networking",
+      "subtitle": "2 PEs - $15/mo",
+      "icon": "/icons/azure/networking/networking.png",
+      "x": 310,
+      "y": 340,
+      "parentId": "scenario2"
+    },
+    {
+      "id": "s2_savings",
+      "label": "Total Cost",
+      "subtitle": "$480/mo (30% savings)",
+      "icon": "/icons/azure/management/cost-analysis.png",
+      "x": 530,
+      "y": 340,
+      "parentId": "scenario2"
+    },
+    {
+      "id": "scenario3",
+      "label": "Scenario 3: Min Viable",
+      "x": 1720,
+      "y": 680,
+      "icon": "/icons/azure/management/savings-plan.png",
+      "type": "container",
+      "width": 740,
+      "height": 580
+    },
+    {
+      "id": "s3_app",
+      "label": "App Service",
+      "subtitle": "P0v3 - $120/mo",
+      "icon": "/icons/azure/application/app-service.png",
+      "x": 90,
+      "y": 90,
+      "parentId": "scenario3"
+    },
+    {
+      "id": "s3_db",
+      "label": "PostgreSQL",
+      "subtitle": "No HA + GRS - $185/mo",
+      "icon": "/icons/azure/data/azure-database-for-postgresql.png",
+      "x": 310,
+      "y": 90,
+      "parentId": "scenario3"
+    },
+    {
+      "id": "s3_monitor",
+      "label": "Monitoring",
+      "subtitle": "30d retention - $40/mo",
+      "icon": "/icons/azure/management/application-insights.png",
+      "x": 530,
+      "y": 90,
+      "parentId": "scenario3"
+    },
+    {
+      "id": "s3_storage",
+      "label": "Storage",
+      "subtitle": "LRS - $23/mo",
+      "icon": "/icons/azure/storage/storage-account.png",
+      "x": 90,
+      "y": 340,
+      "parentId": "scenario3"
+    },
+    {
+      "id": "s3_network",
+      "label": "Networking",
+      "subtitle": "2 PEs - $15/mo",
+      "icon": "/icons/azure/networking/networking.png",
+      "x": 310,
+      "y": 340,
+      "parentId": "scenario3"
+    },
+    {
+      "id": "s3_savings",
+      "label": "Total Cost",
+      "subtitle": "$411/mo (40% savings)",
+      "icon": "/icons/azure/management/cost-analysis.png",
+      "x": 530,
+      "y": 340,
+      "parentId": "scenario3"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "current",
+      "target": "scenario1",
+      "label": "Optimize for Dev",
+      "color": "green",
+      "style": "solid"
+    },
+    {
+      "id": "e2",
+      "source": "current",
+      "target": "scenario2",
+      "label": "Balance Cost/HA",
+      "color": "blue",
+      "style": "solid"
+    },
+    {
+      "id": "e3",
+      "source": "current",
+      "target": "scenario3",
+      "label": "Min Security",
+      "color": "yellow",
+      "style": "solid"
+    }
+  ],
+  "legend": {
+    "edges": [
+      {
+        "label": "Dev/Staging Path",
+        "color": "green",
+        "style": "solid"
+      },
+      {
+        "label": "Production Path",
+        "color": "blue",
+        "style": "solid"
+      },
+      {
+        "label": "Low-Criticality Path",
+        "color": "yellow",
+        "style": "solid"
+      }
+    ]
+  }
+}

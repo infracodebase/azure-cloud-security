@@ -31,7 +31,7 @@ resource "azurerm_postgresql_flexible_server" "main" {
   zone                         = "1"
   delegated_subnet_id          = var.subnet_id
   private_dns_zone_id          = var.private_dns_zone_id
-  backup_retention_days        = 35
+  backup_retention_days        = 14
   geo_redundant_backup_enabled = var.enable_geo_redundant_backup
 
   dynamic "high_availability" {

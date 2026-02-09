@@ -36,7 +36,7 @@ resource "azurerm_storage_account" "main" {
   resource_group_name      = var.resource_group_name
   location                 = var.location
   account_tier             = "Standard"
-  account_replication_type = "GRS" // Geo-redundant for disaster recovery
+  account_replication_type = "LRS" // Locally-redundant for cost optimization
   account_kind             = "StorageV2"
 
   # SECURITY FIX: Disable public network access

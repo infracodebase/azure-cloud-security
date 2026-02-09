@@ -43,13 +43,13 @@ variable "postgres_admin_password" {
 variable "enable_high_availability" {
   description = "Enable zone-redundant high availability for PostgreSQL"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "enable_geo_redundant_backup" {
   description = "Enable geo-redundant backups"
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "enable_purge_protection" {

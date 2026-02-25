@@ -27,8 +27,8 @@
     {
       "id": "internet",
       "label": "Internet",
-      "x": 940,
-      "y": 297,
+      "x": 1160,
+      "y": 21,
       "subtitle": "Public Network",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/networking/internet-analyzer-profile.png"
     },
@@ -37,8 +37,8 @@
       "label": "Legitimate Users",
       "subtitle": "Authenticated",
       "icon": "https://stouse2icbprd.blob.core.windows.net/public/icons/azure/generic/user-privacy.png",
-      "x": 940,
-      "y": -2
+      "x": 760,
+      "y": 64
     },
     {
       "id": "attacker",
@@ -126,7 +126,9 @@
       "target": "internet",
       "label": "Exploit",
       "color": "red",
-      "style": "dashed"
+      "style": "dashed",
+      "sourceHandle": "right",
+      "targetHandle": "top"
     },
     {
       "id": "e4",
